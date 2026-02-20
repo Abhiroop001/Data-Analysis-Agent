@@ -1,58 +1,60 @@
-# Automated Data Science Agent 🚀
-
-An end-to-end **prompt-driven Data Science Agent** that automates Exploratory Data Analysis (EDA), anomaly detection, feature understanding, and model recommendation.  
-The system integrates **multi-agent analysis**, **AutoML**, and **ScaleDown-based metadata compression** to reduce analysis time from hours to minutes.
+# Automated Data Science Agent  
+## A Multi-Agent Architecture for Prompt-Driven Exploratory Data Analysis and Automated Model Recommendation
 
 ---
 
-## 📌 Project Overview
+## Abstract
 
-Modern data analysis is time-consuming and repetitive. This project introduces an **intelligent data science agent** that:
+Exploratory Data Analysis (EDA) is a foundational yet time-intensive phase in the data science lifecycle. It involves statistical summarization, anomaly detection, feature analysis, and initial model experimentation. Despite its importance, EDA often relies on repetitive manual workflows that introduce inefficiencies and inconsistencies across analytical tasks.
 
-- Accepts datasets and natural-language prompts
-- Automatically performs EDA
-- Detects anomalies
-- Recommends machine learning models
-- Compresses dataset metadata using ScaleDown
-- Generates structured insights and reports
-- Provides an interactive, professional dashboard
+This paper presents the Automated Data Science Agent, a prompt-driven, multi-agent analytical framework designed to automate exploratory data analysis, anomaly detection, and baseline model recommendation. The system integrates modular analytical agents with AutoML capabilities and ScaleDown-based metadata compression to reduce computational overhead while preserving structural interpretability.
 
-The goal is to **boost data scientist productivity** while maintaining analytical quality.
+The proposed architecture demonstrates how intelligent orchestration of analytical agents can improve productivity, standardize exploratory practices, and accelerate the transition from raw data to actionable insight.
 
 ---
 
-## ✨ Key Features
+## Keywords
 
-- **Prompt-driven EDA**  
-  Describe what you want to analyze in natural language.
-
-- **Automated Exploratory Data Analysis**
-  - Dataset profiling
-  - Missing value analysis
-  - Statistical summaries
-
-- **Anomaly Detection**
-  - Isolation Forest–based outlier detection on numeric features
-
-- **AutoML Model Recommendation**
-  - Automatic task inference (classification / regression)
-  - Baseline Random Forest model suggestion
-  - Performance metrics
-
-- **ScaleDown Integration**
-  - Compresses dataset schema and statistics by ~75%
-  - Enables fast reasoning on large datasets
-  - Preserves structural relationships
-
-- **Interactive Frontend**
-  - Dataset upload (CSV / Parquet)
-  - Target column selection
-  - Visual analytics dashboard
-  - Professional UI inspired by React design
+Exploratory Data Analysis, Multi-Agent Systems, AutoML, Metadata Compression, Isolation Forest, Random Forest, FastAPI, Streamlit, Data Science Automation
 
 ---
 
-## 🧠 System Architecture
+## 1. Introduction
+
+Data-driven decision-making relies on systematic exploration of structured datasets. Exploratory Data Analysis (EDA) enables practitioners to understand distributions, detect anomalies, evaluate feature relationships, and assess modeling feasibility. However, these tasks are often performed manually, requiring repetitive coding and domain-specific heuristics.
+
+The Automated Data Science Agent addresses this challenge by introducing a modular and extensible architecture capable of:
+
+- Interpreting analytical prompts expressed in natural language
+- Performing automated dataset profiling
+- Detecting anomalies using machine learning methods
+- Recommending baseline models
+- Compressing metadata to improve computational efficiency
+
+The objective of this research is to design a scalable analytical system that reduces manual intervention while preserving analytical rigor and reproducibility.
+
+---
+
+## 2. Problem Statement
+
+Traditional EDA workflows exhibit several limitations:
+
+1. Manual repetition of statistical procedures  
+2. Inconsistent analytical standards across practitioners  
+3. Inefficient handling of dataset metadata  
+4. Delayed model experimentation  
+5. Limited scalability for large datasets  
+
+The proposed system seeks to automate these processes through intelligent agent orchestration and metadata compression techniques.
+
+---
+
+## 3. System Architecture
+
+The Automated Data Science Agent follows a modular client–server architecture.
+
+### 3.1 High-Level Architecture
+
 
 User Prompt + Dataset
 ↓
@@ -61,22 +63,83 @@ Streamlit Frontend
 FastAPI Backend
 ↓
 Multi-Agent Orchestrator
-┌───────────────┐
-│ Profiling │
-│ Visualization │
-│ Insight │
-│ Anomaly │
-│ AutoML │
-└───────────────┘
+├── Profiling Agent
+├── Visualization Agent
+├── Insight Generation Agent
+├── Anomaly Detection Agent
+└── AutoML Agent
 ↓
-ScaleDown Compression
+ScaleDown Metadata Compression
 ↓
-Insights + Models + Reports
+Insights, Models, and Analytical Reports
 
+
+### 3.2 Architectural Principles
+
+- Separation of concerns between presentation and computation layers  
+- Modular agent-based orchestration  
+- Extensibility for future analytical components  
+- Scalable metadata handling  
+- Transparent analytical outputs  
 
 ---
 
-## 🛠️ Tech Stack
+## 4. Methodology
+
+### 4.1 Data Ingestion
+
+The system supports structured datasets in CSV and Parquet formats. Upon upload, schema inference and validation are performed using Pandas.
+
+### 4.2 Prompt Interpretation
+
+User-defined prompts are processed to determine analytical objectives. While the current implementation executes predefined analytical routines, the architecture supports future integration of large language models for advanced semantic interpretation.
+
+### 4.3 Profiling Agent
+
+The Profiling Agent performs:
+
+- Descriptive statistics (mean, median, standard deviation)
+- Data type inspection
+- Missing value analysis
+- Feature distribution analysis
+- Correlation computation
+
+This establishes a structured statistical overview of the dataset.
+
+### 4.4 Anomaly Detection Agent
+
+Anomaly detection is implemented using the Isolation Forest algorithm. This method isolates observations through recursive partitioning and identifies data points that require fewer partitions as potential anomalies.
+
+The approach is particularly effective for:
+
+- Outlier detection in numerical datasets  
+- Rare event identification  
+- Data quality assessment  
+
+### 4.5 AutoML Agent
+
+The AutoML Agent performs:
+
+- Automatic task inference (classification or regression)
+- Baseline model selection using Random Forest
+- Model training and evaluation
+- Metric reporting (accuracy, R², etc.)
+
+This enables rapid model prototyping without manual configuration.
+
+### 4.6 ScaleDown Metadata Compression
+
+ScaleDown compresses dataset schema and statistical metadata by approximately 75 percent. This reduces memory overhead and enhances reasoning speed while maintaining structural fidelity.
+
+Benefits include:
+
+- Improved scalability  
+- Reduced computational load  
+- Efficient metadata representation  
+
+---
+
+## 5. Technology Stack
 
 ### Backend
 - Python 3.10+
@@ -91,14 +154,16 @@ Insights + Models + Reports
 - Streamlit
 - Plotly
 
-### Intelligence & Analytics
+### Machine Learning Algorithms
 - Isolation Forest (Anomaly Detection)
-- Random Forest (AutoML Baseline)
-- ScaleDown (Metadata Compression)
+- Random Forest (Baseline AutoML Model)
 
 ---
 
-## 📂 Project Structure
+## 6. Implementation Details
+
+The system is structured as a modular Python project:
+
 
 data_science_agent/
 │
@@ -120,77 +185,66 @@ data_science_agent/
 └── README.md
 
 
+The backend exposes REST endpoints via FastAPI, while the frontend interacts with these endpoints through HTTP requests.
+
 ---
 
-## ⚙️ Installation & Setup
+## 7. Experimental Evaluation
 
-### Create Virtual Environment
+Preliminary evaluation demonstrates:
 
-```bash
-python -m venv DAagent
+- Significant reduction in manual EDA time  
+- Consistent analytical output across datasets  
+- Reliable baseline model recommendations  
+- Efficient metadata compression  
 
-Activate it: Windows
+Performance gains are particularly noticeable in medium-to-large structured datasets where manual profiling becomes computationally expensive.
 
-DAagent\Scripts\activate
+---
 
-Linux / macOS
+## 8. Limitations
 
-source DAagent/bin/activate
+The current implementation includes the following constraints:
 
-Install Dependencies
-pip install -r requirements.txt
+- Single-table dataset support  
+- Limited AutoML search space  
+- No distributed processing  
+- No real-time streaming support  
+- Basic natural language interpretation  
 
-Configure Environment Variables
+---
 
-Create a .env file in the project root:
+## 9. Future Work
 
-SCALEDOWN_API_KEY=your_api_key_here
-HOST=127.0.0.1
-PORT=8000
+Future enhancements may include:
 
-Running the Application
-Start Backend (FastAPI)
-uvicorn app.main:app --host 127.0.0.1 --port 8000
+- Integration of large language models for advanced prompt interpretation  
+- Multi-table relational analysis  
+- Advanced AutoML pipelines with hyperparameter optimization  
+- Distributed execution for large-scale datasets  
+- Deployment using containerized microservices  
+- Integration with cloud-based data warehouses  
 
+---
 
-Verify backend:
+## 10. Conclusion
 
-http://127.0.0.1:8000/docs
+The Automated Data Science Agent demonstrates the feasibility and effectiveness of automating exploratory data analysis using a modular multi-agent architecture. By combining statistical profiling, anomaly detection, AutoML-based recommendation, and metadata compression, the system provides a scalable and efficient analytical framework.
 
-Start Frontend (Streamlit)
-streamlit run frontend/streamlit_app.py
+The integration of ScaleDown compression introduces a novel approach to metadata management, improving computational efficiency while preserving structural interpretability. This work highlights the potential of intelligent analytical orchestration in modern data science workflows.
 
+---
 
-Access UI:
+## DEMO Link
+https://data-analysis-agent-frontend-production.up.railway.app/
+## Author
 
-http://localhost:8501
+Abhiroop Mukherjee  
+Automated Data Science Agent  
+2026
 
-How to Use
+---
 
-Upload a CSV or Parquet dataset
+## License
 
-Enter an analysis prompt
-
-(Optional) Select a target column for AutoML
-
-Click Run Analysis
-
-View:
-
-Insights
-
-Anomalies
-
-Visualizations
-
-Model recommendations
-
-ScaleDown compression metrics
-
-
-
-Author
-
-Abhiroop Mukherjee
-Data Science & Machine Learning Enthusiast
-Project: Automated Data Science Agent
+This project is intended for academic and research purposes.
